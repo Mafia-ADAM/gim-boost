@@ -35,6 +35,8 @@ jobs:
           PROJECT_DIR=$(dirname "$(find project_src -name 'settings.gradle.kts' | head -n 1)")
           echo "Building in $PROJECT_DIR"
           cd "$PROJECT_DIR"
+                    python3 -c 'p="app/src/main/java/com/adam/gameboost/root/RootManager.kt"; s=open(p).read().replace("\"$z","\"${\"$\"}z").replace("\"$t","\"${\"$\"}t").replace("\"$v","\"${\"$\"}v"); open(p,"w").write(s)'
+          
           gradle assembleDebug --stacktrace
           cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/app-debug.apk"
 
